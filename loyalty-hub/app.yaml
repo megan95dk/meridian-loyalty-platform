@@ -1,0 +1,20 @@
+command:
+  - streamlit
+  - run
+  - app.py
+
+env:
+  # Bind these to app resources with the matching keys (Apps UI -> Configure -> App resources)
+  - name: DATABRICKS_WAREHOUSE_ID
+    valueFrom: sql-warehouse
+  - name: AGENT_ENDPOINT
+    valueFrom: serving-endpoint
+  - name: GENIE_SPACE_ID
+    valueFrom: genie-space
+  # Lakebase autoscaling project loyalty-ops
+  - name: LAKEBASE_ENDPOINT
+    value: projects/loyalty-ops/branches/production/endpoints/primary
+  - name: LAKEBASE_DB
+    value: databricks_postgres
+  - name: STREAMLIT_BROWSER_GATHER_USAGE_STATS
+    value: "false"

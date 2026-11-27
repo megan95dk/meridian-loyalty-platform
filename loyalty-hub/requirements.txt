@@ -1,0 +1,5 @@
+streamlit>=1.40
+databricks-sdk>=0.118.0
+psycopg[binary]>=3.1
+pandas
+altair>=5
